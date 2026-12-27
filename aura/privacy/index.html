@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy · Aura</title><link rel="icon" href="../icons/icon-192.png" /><link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+  <header class="wrap"><nav class="top"><a class="brand" href="../about/"><img src="../icons/icon-192.png" alt="" />Aura</a><span class="spacer"></span><a class="btn" href="../">Open Aura</a></nav></header>
+  <main class="wrap doc">
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: 27 December 2026</p>
+    <p>Aura is a calling app built to know as little about you as possible. This page says what it stores, why, and who handles it.</p>
+
+    <h2>Your calls</h2>
+    <p>Audio and video are end-to-end encrypted on your device with a new key for every call. Aura cannot see or hear them. To connect a call, your device and the other person's exchange connection details through Aura's servers; these are deleted when the call ends. When a direct connection isn't possible, the encrypted call passes through a relay server (Cloudflare), which can't decrypt it either.</p>
+    <p>Calls with someone on an older version of Aura may connect without end-to-end encryption until they update. They are still encrypted in transit.</p>
+
+    <h2>What Aura stores</h2>
+    <ul>
+      <li><b>Your account:</b> your name, email address and profile picture from Google, and your Aura username.</li>
+      <li><b>Who can call you:</b> the email addresses you've approved, the names you gave them, your groups, and requests from people who want to call you.</li>
+      <li><b>Your devices' public keys:</b> kept in a public key directory that every Aura user can read, so their apps can check calls really come from you. Public keys can't be used to listen to calls. Entries in this directory are kept even after an account is deleted, so the directory can't be altered.</li>
+      <li><b>Notification addresses:</b> one per device, so calls can ring when Aura is closed.</li>
+      <li><b>Supporters:</b> if you support Aura, whether you're a supporter and since when. Payments are made on Stripe's page; Aura never sees your card details.</li>
+    </ul>
+    <p>Your call history (Recents) is stored only on your device, and is cleared when you sign out.</p>
+
+    <h2>What Aura doesn't do</h2>
+    <p>No ads, no tracking, no analytics, no selling or sharing data for marketing. Nobody who hasn't been approved by you can see that you use Aura.</p>
+
+    <h2>Who processes data</h2>
+    <ul>
+      <li><b>Google Firebase</b> (account sign-in, database, notifications, picture storage). The database is in the EU (Belgium).</li>
+      <li><b>Cloudflare</b> (relaying encrypted calls when needed).</li>
+      <li><b>Stripe</b> (payments, if you support Aura), under Stripe's own privacy policy.</li>
+      <li><b>GitHub Pages</b> (serving the website).</li>
+    </ul>
+
+    <h2>Your choices</h2>
+    <p>You can change your picture, remove contacts, remove devices and sign out at any time in the app. <b>Profile → Delete account</b> deletes your account, profile, contacts list and groups. To ask about your data, contact the operator through <a href="https://mukeshkharita.com/">mukeshkharita.com</a>.</p>
+
+    <h2>Children</h2>
+    <p>Aura can be set up for a child by a parent or guardian, who decides who the child can call. Children shouldn't create an account without a parent.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the date above changes, and important changes are announced in the app.</p>
+  </main>
+  <footer class="wrap"><a href="../about/">About</a><a href="../terms/">Terms</a><a href="../">Open Aura</a></footer>
+</body>
+</html>
