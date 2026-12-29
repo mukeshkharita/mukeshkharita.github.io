@@ -31,6 +31,10 @@ self.addEventListener("push", (event) => {
       if (ringing.length && !(await visibleClient())) {
         await self.registration.showNotification("Missed call", { body: ringing[0].title.replace(" is calling", ""), tag, icon: "icons/icon-192.png" });
       }
+    } else if (d.type === "NEW_DEVICE") {
+      // Someone signed in on another device: shown even with Aura open (it may not be them).
+      await self.registration.showNotification(d.title || "New device signed in to your Aura account",
+        { body: d.body || d.name || "", tag: "new-device", renotify: true, icon: "icons/icon-192.png" });
     } else if (msg.notification) {
       await self.registration.showNotification(msg.notification.title || "Aura", { body: msg.notification.body || "", icon: "icons/icon-192.png" });
     }
