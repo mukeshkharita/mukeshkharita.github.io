@@ -38,12 +38,9 @@ self.addEventListener("push", (event) => {
       // has reconnected (that took seconds on iPhone, with only the contacts list on screen).
       const ring = { type: d.type, callId: d.callId, caller: d.callerUsername, name: who, callType: d.callType,
                      groupName: d.groupName || "", others: d.others || "", ring: Number(d.ring || 0), at: Date.now() };
-      // Shown again every few seconds while it rings (data.repeat, web devices only): each one
-      // under a new tag, replacing the last, so the phone plays its sound and vibrates again
-      // (a website can't play a ringtone).
-      const shown = await self.registration.getNotifications();
-      shown.filter((n) => n.data && n.data.callId === d.callId).forEach((n) => n.close());
-      await self.registration.showNotification(title, { body, tag: `${tag}#${d.repeat || 0}`, renotify: true, silent: false,
+      // Shown again a few times while it rings (data.repeat, web devices only), in place of the
+      // last one (same tag: iPhone piled up separate ones), alerting again where the browser can.
+      await self.registration.showNotification(title, { body, tag, renotify: true, silent: false,
         requireInteraction: true, vibrate: [400, 200, 400, 200, 400], icon: "icons/icon-192.png", data: { callId: d.callId, ring } });
     } else if (d.type === "GROUP_CALL_MISSED") {
       await self.registration.showNotification(`Missed group call from ${d.callerDisplayName || "someone"}`, { body: "It's still going: tap to join.", tag, icon: "icons/icon-192.png" });
